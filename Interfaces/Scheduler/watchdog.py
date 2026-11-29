@@ -9,8 +9,8 @@ Each job registers with ``register(job_id)`` and its task calls
 ``report(job_id, ok)`` after every poll. A background thread calls
 ``os._exit(1)`` if a registered job has had no successful poll for
 ``timeout_s`` seconds. That also covers a hung read, because the check does not
-depend on the job returning. ``confluence.service`` uses ``Restart=on-failure``,
-so a non-zero exit brings the node back up.
+depend on the job returning. The systemd unit (``confluence.service.template``) uses
+``Restart=on-failure``, so a non-zero exit brings the node back up.
 """
 import os
 import threading
